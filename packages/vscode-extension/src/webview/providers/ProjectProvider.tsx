@@ -56,12 +56,12 @@ export default function ProjectProvider({ children }: PropsWithChildren) {
     project.getProjectState().then(setProjectState);
     project.addListener("projectStateChanged", setProjectState);
 
-    project.hasActiveLicense().then(setHasActiveLicense);
-    project.addListener("licenseActivationChanged", setHasActiveLicense);
+    // License system removed - license is always active
+    setHasActiveLicense(true);
 
     return () => {
       project.removeListener("projectStateChanged", setProjectState);
-      project.removeListener("licenseActivationChanged", setHasActiveLicense);
+      // No need to remove license listeners since they don't exist anymore
     };
   }, []);
 

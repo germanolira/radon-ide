@@ -23,9 +23,7 @@ import RadonConnectView from "./RadonConnectView";
 import { useStore } from "../providers/storeProvider";
 import { useSelectedDeviceSessionState } from "../hooks/selectedSession";
 import { InspectorAvailabilityStatus, ProfilingState, ZoomLevelType } from "../../common/State";
-import { useModal } from "../providers/ModalProvider";
-import Button from "../components/shared/Button";
-import { ActivateLicenseView } from "./ActivateLicenseView";
+// License activation imports removed - not needed anymore
 
 const INSPECTOR_AVAILABILITY_MESSAGES = {
   [InspectorAvailabilityStatus.Available]: "Select an element to inspect it",
@@ -35,20 +33,7 @@ const INSPECTOR_AVAILABILITY_MESSAGES = {
     "Element Inspector is disabled when the app is inactive",
 } as const;
 
-function ActivateLicenseButton() {
-  const { openModal } = useModal();
-  const { project } = useProject();
-  return (
-    <Button
-      className="activate-license-button"
-      onClick={() => {
-        project.sendTelemetry("activateLicenseButtonClicked");
-        openModal(<ActivateLicenseView />, { title: "Activate License" });
-      }}>
-      {""} {/* using empty string here as the content is controlled via css */}
-    </Button>
-  );
-}
+// License activation button removed - license is always active
 
 type ActiveToolState = ProfilingState;
 
@@ -395,7 +380,7 @@ function PreviewView() {
           <DeviceSelect />
         </div>
         <div className="spacer" />
-        {Platform.OS === "macos" && !hasActiveLicense && <ActivateLicenseButton />}
+        {/* License activation button removed - license is always active */}
         <DeviceSettingsDropdown disabled={!navBarButtonsActive}>
           <IconButton
             tooltip={{ label: "Device settings", type: "primary" }}

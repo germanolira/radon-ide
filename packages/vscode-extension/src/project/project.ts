@@ -6,6 +6,7 @@ import _ from "lodash";
 import { TelemetryEventProperties } from "@vscode/extension-telemetry";
 import {
   AppPermissionType,
+  ActivateDeviceResult,
   DeviceButtonType,
   DeviceId,
   DeviceRotationDirection,
@@ -23,9 +24,9 @@ import { DeviceManager } from "../devices/DeviceManager";
 import { extensionContext } from "../utilities/extensionContext";
 import {
   activateDevice,
-  watchLicenseTokenChange,
-  getLicenseToken,
-  refreshTokenPeriodically,
+  // watchLicenseTokenChange, // Removed - license system bypassed
+  // getLicenseToken, // Removed - license system bypassed
+  // refreshTokenPeriodically, // Removed - license system bypassed
 } from "../utilities/license";
 import { getTelemetryReporter } from "../utilities/telemetry";
 import { ToolKey } from "./tools";
@@ -166,13 +167,14 @@ export class Project implements Disposable, ProjectInterface, DeviceSessionsMana
     );
 
     this.disposables.push(fingerprintProvider);
-    this.disposables.push(refreshTokenPeriodically());
-    this.disposables.push(
-      watchLicenseTokenChange(async () => {
-        const hasActiveLicense = await this.hasActiveLicense();
-        this.eventEmitter.emit("licenseActivationChanged", hasActiveLicense);
-      })
-    );
+    // License system removed - no need to refresh tokens or watch for changes
+    // this.disposables.push(refreshTokenPeriodically());
+    // this.disposables.push(
+    //   watchLicenseTokenChange(async () => {
+    //     const hasActiveLicense = await this.hasActiveLicense();
+    //     this.eventEmitter.emit("licenseActivationChanged", hasActiveLicense);
+    //   })
+    // );
     this.disposables.push(
       this.launchConfigsManager.onLaunchConfigurationsChanged((launchConfigs) => {
         this.updateProjectState({
@@ -372,13 +374,14 @@ export class Project implements Disposable, ProjectInterface, DeviceSessionsMana
   // #region License
 
   public async activateLicense(activationKey: string) {
-    const computerName = os.hostname();
-    const activated = await activateDevice(activationKey, computerName);
-    return activated;
+    // License system removed - always return success
+    Logger.info("License activation bypassed");
+    return ActivateDeviceResult.succeeded;
   }
 
   public async hasActiveLicense() {
-    return !!(await getLicenseToken());
+    // License system removed - always return true
+    return true;
   }
 
   // #endregion License

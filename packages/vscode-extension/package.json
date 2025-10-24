@@ -12,7 +12,7 @@
     "expo"
   ],
   "icon": "assets/logo.png",
-  "pricing": "Trial",
+  "pricing": "Free",
   "activationEvents": [
     "workspaceContains:**/node_modules/react-native",
     "workspaceContains:**/app.json",
@@ -30,7 +30,7 @@
     "workspace"
   ],
   "homepage": "https://ide.swmansion.com",
-  "license": "https://ide.swmansion.com/legal",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/software-mansion/radon-ide"
